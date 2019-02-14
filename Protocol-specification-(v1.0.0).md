@@ -1,0 +1,365 @@
+This document specifies the KNoT Cloud WebSocket protocol.
+
+## Message format
+
+All messages (requests or responses) are _stringified_ JSON objects in the following format:
+* `type` **String** Message type name
+* `data` **Any** (Optional) Message-defined data
+
+### Example
+
+```json
+{
+  "type": "register",
+  "data": {
+    "type": "gateway",
+    "name": "Home gateway",
+    "active": false
+  }
+}
+```
+
+## Message types (Device-Cloud)
+
+### identity
+
+Identifies with the server. It establishes a session that is needed to send any other message.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+* `token` **String** Device token.
+
+#### Response
+
+Replies with `ready` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "identity"
+  "data": {
+    "id": "78159106-41ca-4022-95e8-2511695ce64c",
+    "token": "d5265dbc4576a88f8654a8fc2c4d46a6d7b85574"
+  }
+}
+```
+
+### register
+
+Registers a device on the cloud.
+
+#### Data
+
+Object in the following format:
+* `type` **String** Device type. One of: `'thing'`, `'gateway'` or `'app'`.
+* `id` **String** (Optional, mandatory when `type` is `'thing'`) KNoT ID. Will be used as device ID.
+* `name` **String** (Optional) Device name.
+* `active` **Boolean** (Optional) Defines whether the `'gateway'` being created is active or not.
+
+#### Response
+
+Replies with `registered` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "register",
+  "data": {
+    "type": "gateway",
+    "name": "Home gateway",
+    "active": false
+  }
+}
+```
+
+### unregister
+
+Unregisters a device from the cloud.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+
+#### Response
+
+Replies with `unregistered` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "unregister",
+  "data": {
+    "id": "78159106-41ca-4022-95e8-2511695ce64c"
+  }
+}
+```
+
+### devices
+
+Search registered devices.
+
+#### Data
+
+Object in the following format:
+* `query` **Object** (Optional) Object specifying filters for device's properties.
+
+#### Response
+
+Replies with `devices` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "devices",
+  "data": {
+    "query": {
+      "type": "gateway"
+    }
+  }
+}
+```
+
+### token
+
+Creates a new session token for a device. The authenticated device must have permission to create a token for the desired device.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+
+#### Response
+
+Replies with `created` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "token",
+  "data": {
+    "id": "78159106-41ca-4022-95e8-2511695ce64c"
+  }
+}
+```
+
+### revoke
+
+Revokes a token for a device. The authenticated device must have permission to create a token for the desired device.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+* `token` **String** Token to be revoked.
+
+#### Response
+
+Replies with `revoked` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "revoke",
+  "data": {
+    "id": "78159106-41ca-4022-95e8-2511695ce64c",
+    "token": "d5265dbc4576a88f8654a8fc2c4d46a6d7b85574"
+  }
+}
+```
+
+### schema
+
+Updates the device schema. This operation can only be performed by devices of type `'thing'`.
+
+#### Data
+
+Object in the following format:
+* `schema` **Array** Set of properties (associated to KNoT semantic) with details about sensors/actuators.
+  * `sensorId` **Number** Sensor id between 0 and the maximum number of sensors defined for that thing.
+  * `valueType` **Number** Sensor type.
+  * `unit` **Number** Sensor unit.
+  * `name` **String** Sensor name.
+
+#### Response
+
+Replies with `updated` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "schema",
+  "data": {
+    "schema": [
+      {
+        "sensorId": 251,
+        "valueType": 2,
+        "unit": 1,
+        "typeId": 13,
+        "name": "Tank Volume"
+      },
+      {
+        "sensorId": 252,
+        "valueType": 1,
+        "unit": 1 ,
+        "typeId": 5,
+        "name": "Outdoor Temperature"
+      },
+      {
+        "sensorId": 253,
+        "valueType": 3,
+        "unit": 0,
+        "typeId": 65521,
+        "name": "Lamp Status"
+      }
+    ]
+  }
+}
+```
+
+### activate
+
+Sets a gateway active status. This operation can only be performed by device of type `'gateway'`.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+* `active` **Boolean** Whether the gateway is active or not.
+
+#### Response
+
+Replies with `activated` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "schema",
+  "data": {
+    "id": "78159106-41ca-4022-95e8-2511695ce64c",
+    "active": true
+  }
+}
+```
+
+### metadata
+
+Updates a device's metadata. Only the specified properties will be updated. The authenticated device must have permission to create a token for the desired device.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+* `metadata` **Object** An object containing the properties to be updated.
+
+#### Response
+
+Replies with `updated` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "metadata",
+  "data": {
+    "id": "78159106-41ca-4022-95e8-2511695ce64c",
+    "metadata": {
+      "name": "New gateway"
+    }
+  }
+}
+```
+
+### data
+
+Publishes data. This operation can only be performed by device of type `'thing'`.
+
+#### Data
+
+Object in the following format:
+* `sensorId` **Number** Sensor id between 0 and the maximum number of sensors defined for that thing.
+* `value` **String|Boolean|Number** Sensor value. Strings must be Base64 encoded.
+
+#### Response
+
+Replies with `published` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "data",
+  "data": {
+    "sensorId": 1,
+    "value": 10.57
+  }
+}
+```
+
+### getData
+
+Request the thing to send its current data items values. This operation can only be performed by device of type `'app'`.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+* `sensorIds` **Array** List of sensor IDs to be sent, each one is a **Number**.
+
+#### Response
+
+Replies with `sent` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "getData",
+  "data": {
+    "id": 1,
+    "sensorIds": [2, 3]
+  }
+}
+```
+
+### setData
+
+Request the thing to update its data items with the values that are being sent. This operation can only be performed by device of type `'app'`.
+
+#### Data
+
+Object in the following format:
+* `id` **String** Device ID.
+- `data` **Array** Data items to be sent, each one formed by:
+  * `sensorId` **Number** Sensor ID.
+  * `value` **String|Boolean|Number** Sensor value. Strings must be Base64 encoded.
+
+
+#### Response
+
+Replies with `sent` when successful or `error` otherwise.
+
+#### Example
+
+```
+{
+  "type": "setData",
+  "data": {
+    "id": 1,
+    "data": [
+      { "sensorId": 2, "value": 7 },
+      { "sensorId": 3, "value": true }
+    ]
+  }
+}
+```
