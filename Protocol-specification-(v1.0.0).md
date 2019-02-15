@@ -363,3 +363,171 @@ Replies with `sent` when successful or `error` otherwise.
   }
 }
 ```
+
+## Message types (Responses, Cloud-Device)
+
+### error
+
+Possible response of multiple messages sent in case of error.
+
+#### Data
+
+Object in the following format:
+* `code` **Number** Error code (HTTP status is being used).
+* `message` **String** (Optional) Message describing the error.
+
+#### Example
+
+```
+{
+  "type": "error",
+  "data": {
+    "code": 403,
+    "message": "Forbidden"
+  }
+}
+```
+
+### ready
+
+Response of `identity` when the authentication succeeds.
+
+#### Example
+
+```
+{
+  "type": "ready"
+}
+```
+
+### registered
+
+Response of `register` when the registration succeeds.
+
+#### Data
+
+An **Object** containing the registered device.
+
+#### Example
+
+```
+{
+  "type": "registered",
+  "data": {
+    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
+    "token": "c2473601230d87662118916e9a8882f13f27f078"
+    "type": "gateway",
+    "metadata": {
+      "name": "My gateway"
+    },
+    "knot": {
+      "active": false
+    }
+  }
+}
+```
+
+### devices
+
+Response of `devices` when the query succeeds.
+
+#### Data
+
+An **Array** containing **Objects** representing devices.
+
+#### Example
+
+```
+{
+  "type": "devices",
+  "data": [
+    {
+      "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
+      "type": "gateway",
+      "metadata": {
+        "name": "My gateway"
+      },
+      "knot": {
+        "active": false
+      }
+    }
+  ]
+}
+```
+
+### created
+
+Response of `token` when the creation succeeds.
+
+#### Data
+
+The new token as a **String**.
+
+#### Example
+
+```
+{
+  "type": "created",
+  "data": "c2473601230d87662118916e9a8882f13f27f078"
+}
+```
+
+### revoked
+
+Response of `revoke` when it succeeds.
+
+#### Example
+
+```
+{
+  "type": "revoked"
+}
+```
+
+### updated
+
+Response of `schema` or 'metadata' when it succeeds.
+
+#### Example
+
+```
+{
+  "type": "updated"
+}
+```
+
+### activated
+
+Response of `activate` when it succeeds.
+
+#### Example
+
+```
+{
+  "type": "activated"
+}
+```
+
+### published
+
+Response of `data` when it succeeds.
+
+#### Example
+
+```
+{
+  "type": "published"
+}
+```
+
+### sent
+
+Response of `getData` or `setData` when it succeeds.
+
+#### Example
+
+```
+{
+  "type": "sent"
+}
+```
