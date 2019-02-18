@@ -63,6 +63,10 @@ Object in the following format:
 
 Replies with `registered` when successful or `error` otherwise.
 
+#### Events
+
+Triggers `registered` event.
+
 #### Example
 
 ```
@@ -88,6 +92,10 @@ Object in the following format:
 #### Response
 
 Replies with `unregistered` when successful or `error` otherwise.
+
+#### Events
+
+Triggers `unregistered` event.
 
 #### Example
 
@@ -293,6 +301,10 @@ Object in the following format:
 
 Replies with `published` when successful or `error` otherwise.
 
+#### Events
+
+Triggers `data` event.
+
 #### Example
 
 ```
@@ -319,6 +331,10 @@ Object in the following format:
 
 Replies with `sent` when successful or `error` otherwise.
 
+#### Events
+
+Triggers `command` event.
+
 #### Example
 
 ```
@@ -343,10 +359,13 @@ Object in the following format:
   * `sensorId` **Number** Sensor ID.
   * `value` **String|Boolean|Number** Sensor value. Strings must be Base64 encoded.
 
-
 #### Response
 
 Replies with `sent` when successful or `error` otherwise.
+
+#### Events
+
+Triggers `command` event.
 
 #### Example
 
@@ -540,5 +559,119 @@ Response of `getData` or `setData` when it succeeds.
 ```
 {
   "type": "sent"
+}
+```
+
+## Message types (Events, Cloud-Device)
+
+### registered
+
+Similar to `register`'s response, triggered when a new device is registered on the cloud.
+
+#### Recipients
+
+Device of type `'app'`.
+
+#### Data
+
+An **Object** containing the registered device.
+
+#### Example
+
+```
+{
+  "type": "registered",
+  "data": {
+    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
+    "token": "c2473601230d87662118916e9a8882f13f27f078"
+    "type": "gateway",
+    "metadata": {
+      "name": "My gateway"
+    },
+    "knot": {
+      "active": false
+    }
+  }
+}
+```
+
+### registered
+
+Similar to `unregister`'s response, triggered when a new device is unregistered from the cloud.
+
+#### Recipients
+
+Device of type `'app'`.
+
+#### Data
+
+An **Object** in following format:
+- `id` **String** Device ID.
+
+#### Example
+
+```
+{
+  "type": "unregistered",
+  "data": {
+    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
+  }
+}
+```
+
+### data
+
+Similar to `data` command, triggered when a device published data to the cloud.
+
+#### Recipients
+
+Device of type `'app'`.
+
+#### Data
+
+An **Object** in the following format:
+* `id` **String** Device ID.
+* `sensorId` **Number** Sensor id between 0 and the maximum number of sensors defined for that thing.
+* `value` **String|Boolean|Number** Sensor value. Strings must be Base64 encoded.
+
+#### Example
+
+```
+{
+  "type": "data",
+  "data": {
+    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
+    "sensorId": 1,
+    "value": 10.57
+  }
+}
+```
+
+### command
+
+Triggered when a device of type `'app'` sends a command. Currently supported commands are `getData` and `setData`.
+
+#### Recipients
+
+Device of type `'thing'`.
+
+#### Data
+
+An object in the following format:
+- `name` **String** Command name.
+- `args` **Any** (Optional) Command-defined arguments.
+
+#### Example
+
+```
+{
+  "type": "command",
+  "data": {
+    "name": "getData",
+    "args": {
+      "id": 1,
+      "sensorIds": [2, 3]
+    }
+  }
 }
 ```
