@@ -185,7 +185,8 @@ Updates the device schema. This operation can only be performed by devices of ty
 Object in the following format:
 * `schema` **Array** Set of properties (associated to KNoT semantic) with details about sensors/actuators.
   * `sensorId` **Number** Sensor id between 0 and the maximum number of sensors defined for that thing.
-  * `valueType` **Number** Sensor type.
+  * `typeId` **Number** Sensor type, e.g. whether it is a presence sensor or distance sensor.
+  * `valueType` **Number** Value type, e.g. whether it is an integer, a floating-point number, etc.
   * `unit` **Number** Sensor unit.
   * `name` **String** Sensor name.
 
