@@ -426,6 +426,18 @@ An **Object** containing the registered device.
 }
 ```
 
+### unregistered
+
+Response of `unregister` when the unregistration succeeds.
+
+#### Example
+
+```
+{
+  "type": "unregistered"
+}
+```
+
 ### devices
 
 Response of `devices` when the query succeeds.
