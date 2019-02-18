@@ -229,13 +229,12 @@ Replies with `updated` when successful or `error` otherwise.
 
 ### activate
 
-Sets a gateway active status. This operation can only be performed by device of type `'gateway'`.
+Activates a gateway. This operation can only be performed on devices of type `'gateway'`. The authenticated device must have permission to edit the target device.
 
 #### Data
 
 Object in the following format:
-* `id` **String** Device ID.
-* `active` **Boolean** Whether the gateway is active or not.
+* `id` **String** Target device ID.
 
 #### Response
 
@@ -247,8 +246,7 @@ Replies with `activated` when successful or `error` otherwise.
 {
   "type": "schema",
   "data": {
-    "id": "78159106-41ca-4022-95e8-2511695ce64c",
-    "active": true
+    "id": "78159106-41ca-4022-95e8-2511695ce64c"
   }
 }
 ```
