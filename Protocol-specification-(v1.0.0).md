@@ -595,7 +595,7 @@ An **Object** containing the registered device.
 }
 ```
 
-### registered
+### unregistered
 
 Similar to `unregister`'s response, triggered when a new device is unregistered from the cloud.
 
