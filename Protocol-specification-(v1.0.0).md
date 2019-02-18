@@ -49,7 +49,7 @@ Replies with `ready` when successful or `error` otherwise.
 
 ### register
 
-Registers a device on the cloud.
+Registers a device on the cloud. This operation can only be performed by users or devices of type `'gateway'`.
 
 #### Data
 
@@ -78,7 +78,7 @@ Replies with `registered` when successful or `error` otherwise.
 
 ### unregister
 
-Unregisters a device from the cloud.
+Unregisters a device from the cloud. This operation can only be performed by users or devices of type `'gateway'`.
 
 #### Data
 
@@ -128,12 +128,12 @@ Replies with `devices` when successful or `error` otherwise.
 
 ### token
 
-Creates a new session token for a device. The authenticated device must have permission to create a token for the desired device.
+Creates a new session token for a device. The authenticated device must have permission to create a token for the target device.
 
 #### Data
 
 Object in the following format:
-* `id` **String** Device ID.
+* `id` **String** Target device ID.
 
 #### Response
 
@@ -152,12 +152,12 @@ Replies with `created` when successful or `error` otherwise.
 
 ### revoke
 
-Revokes a token for a device. The authenticated device must have permission to create a token for the desired device.
+Revokes a token for a device. The authenticated device must have permission to revoke a token for the target device.
 
 #### Data
 
 Object in the following format:
-* `id` **String** Device ID.
+* `id` **String** Target device ID.
 * `token` **String** Token to be revoked.
 
 #### Response
@@ -253,12 +253,12 @@ Replies with `activated` when successful or `error` otherwise.
 
 ### metadata
 
-Updates a device's metadata. Only the specified properties will be updated. The authenticated device must have permission to create a token for the desired device.
+Updates a device's metadata. Only the specified properties will be updated. The authenticated device must have permission to edit the target device.
 
 #### Data
 
 Object in the following format:
-* `id` **String** Device ID.
+* `id` **String** Target device ID.
 * `metadata` **Object** An object containing the properties to be updated.
 
 #### Response
