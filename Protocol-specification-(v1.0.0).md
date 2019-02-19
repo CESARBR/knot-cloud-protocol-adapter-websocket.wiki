@@ -110,7 +110,11 @@ Triggers `unregistered` event.
 
 ### devices
 
-Search registered devices.
+Search registered devices. Depending on the type of the authenticated device, different devices will be returned:
+- `'knot:user'` can see all registered devices.
+- `'gateway'` can see the `'thing'`s associated to it.
+- `'app'` can see all the `'thing'`s associated to a `'knot:user'`.
+- `'thing'` won't see any device.
 
 #### Data
 
