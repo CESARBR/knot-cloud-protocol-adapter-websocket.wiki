@@ -37,9 +37,9 @@ Replies with `ready` when successful or `error` otherwise.
 
 #### Example
 
-```
+```json
 {
-  "type": "identity"
+  "type": "identity",
   "data": {
     "id": "78159106-41ca-4022-95e8-2511695ce64c",
     "token": "d5265dbc4576a88f8654a8fc2c4d46a6d7b85574"
@@ -69,7 +69,7 @@ Triggers `registered` event.
 
 #### Example
 
-```
+```json
 {
   "type": "register",
   "data": {
@@ -99,7 +99,7 @@ Triggers `unregistered` event.
 
 #### Example
 
-```
+```json
 {
   "type": "unregister",
   "data": {
@@ -127,7 +127,7 @@ Replies with `devices` when successful or `error` otherwise.
 
 #### Example
 
-```
+```json
 {
   "type": "devices",
   "data": {
@@ -153,7 +153,7 @@ Replies with `created` when successful or `error` otherwise.
 
 #### Example
 
-```
+```json
 {
   "type": "token",
   "data": {
@@ -178,7 +178,7 @@ Replies with `revoked` when successful or `error` otherwise.
 
 #### Example
 
-```
+```json
 {
   "type": "revoke",
   "data": {
@@ -196,7 +196,7 @@ Updates the device schema. This operation can only be performed by devices of ty
 
 Object in the following format:
 * `schema` **Array** Set of properties (associated to KNoT semantic) with details about sensors/actuators.
-  * `sensorId` **Number** Sensor id between 0 and the maximum number of sensors defined for that thing.
+  * `sensorId` **Number** Sensor ID. Value between 0 and the maximum number of sensors defined for that thing.
   * `typeId` **Number** Sensor type, e.g. whether it is a presence sensor or distance sensor.
   * `valueType` **Number** Value type, e.g. whether it is an integer, a floating-point number, etc.
   * `unit` **Number** Sensor unit.
@@ -208,7 +208,7 @@ Replies with `updated` when successful or `error` otherwise.
 
 #### Example
 
-```
+```json
 {
   "type": "schema",
   "data": {
@@ -254,7 +254,7 @@ Replies with `activated` when successful or `error` otherwise.
 
 #### Example
 
-```
+```json
 {
   "type": "schema",
   "data": {
@@ -279,7 +279,7 @@ Replies with `updated` when successful or `error` otherwise.
 
 #### Example
 
-```
+```json
 {
   "type": "metadata",
   "data": {
@@ -298,7 +298,7 @@ Publishes data. This operation can only be performed by device of type `'thing'`
 #### Data
 
 Object in the following format:
-* `sensorId` **Number** Sensor id between 0 and the maximum number of sensors defined for that thing.
+* `sensorId` **Number** Sensor ID. Value between 0 and the maximum number of sensors defined for that thing.
 * `value` **String|Boolean|Number** Sensor value. Strings must be Base64 encoded.
 
 #### Response
@@ -311,7 +311,7 @@ Triggers `data` event.
 
 #### Example
 
-```
+```json
 {
   "type": "data",
   "data": {
@@ -341,7 +341,7 @@ Triggers `command` event.
 
 #### Example
 
-```
+```json
 {
   "type": "getData",
   "data": {
@@ -373,7 +373,7 @@ Triggers `command` event.
 
 #### Example
 
-```
+```json
 {
   "type": "setData",
   "data": {
@@ -400,7 +400,7 @@ Object in the following format:
 
 #### Example
 
-```
+```json
 {
   "type": "error",
   "data": {
@@ -416,7 +416,7 @@ Response of `identity` when the authentication succeeds.
 
 #### Example
 
-```
+```json
 {
   "type": "ready"
 }
@@ -432,7 +432,7 @@ An **Object** containing the registered device.
 
 #### Example
 
-```
+```json
 {
   "type": "registered",
   "data": {
@@ -455,7 +455,7 @@ Response of `unregister` when the unregistration succeeds.
 
 #### Example
 
-```
+```json
 {
   "type": "unregistered"
 }
@@ -471,7 +471,7 @@ An **Array** containing **Objects** representing devices.
 
 #### Example
 
-```
+```json
 {
   "type": "devices",
   "data": [
@@ -499,7 +499,7 @@ The new token as a **String**.
 
 #### Example
 
-```
+```json
 {
   "type": "created",
   "data": "c2473601230d87662118916e9a8882f13f27f078"
@@ -512,7 +512,7 @@ Response of `revoke` when it succeeds.
 
 #### Example
 
-```
+```json
 {
   "type": "revoked"
 }
@@ -524,7 +524,7 @@ Response of `schema` or 'metadata' when it succeeds.
 
 #### Example
 
-```
+```json
 {
   "type": "updated"
 }
@@ -536,7 +536,7 @@ Response of `activate` when it succeeds.
 
 #### Example
 
-```
+```json
 {
   "type": "activated"
 }
@@ -548,7 +548,7 @@ Response of `data` when it succeeds.
 
 #### Example
 
-```
+```json
 {
   "type": "published"
 }
@@ -560,7 +560,7 @@ Response of `getData` or `setData` when it succeeds.
 
 #### Example
 
-```
+```json
 {
   "type": "sent"
 }
@@ -582,7 +582,7 @@ An **Object** containing the registered device.
 
 #### Example
 
-```
+```json
 {
   "type": "registered",
   "data": {
@@ -601,7 +601,7 @@ An **Object** containing the registered device.
 
 ### unregistered
 
-Similar to `unregister`'s response, triggered when a new device is unregistered from the cloud.
+Similar to `unregister`'s response, triggered when a device is unregistered from the cloud.
 
 #### Recipients
 
@@ -614,7 +614,7 @@ An **Object** in following format:
 
 #### Example
 
-```
+```json
 {
   "type": "unregistered",
   "data": {
@@ -635,12 +635,12 @@ Device of type `'app'`.
 
 An **Object** in the following format:
 * `id` **String** Device ID.
-* `sensorId` **Number** Sensor id between 0 and the maximum number of sensors defined for that thing.
+* `sensorId` **Number** Sensor ID. Value between 0 and the maximum number of sensors defined for that thing.
 * `value` **String|Boolean|Number** Sensor value. Strings must be Base64 encoded.
 
 #### Example
 
-```
+```json
 {
   "type": "data",
   "data": {
@@ -667,7 +667,7 @@ An object in the following format:
 
 #### Example
 
-```
+```json
 {
   "type": "command",
   "data": {
