@@ -436,8 +436,8 @@ An **Object** containing the registered device.
 {
   "type": "registered",
   "data": {
-    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
-    "token": "c2473601230d87662118916e9a8882f13f27f078"
+    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
+    "token": "c2473601230d87662118916e9a8882f13f27f078",
     "type": "knot:gateway",
     "metadata": {
       "name": "My gateway"
@@ -476,7 +476,7 @@ An **Array** containing **Objects** representing devices.
   "type": "devices",
   "data": [
     {
-      "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
+      "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
       "type": "knot:gateway",
       "metadata": {
         "name": "My gateway"
@@ -586,8 +586,8 @@ An **Object** containing the registered device.
 {
   "type": "registered",
   "data": {
-    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
-    "token": "c2473601230d87662118916e9a8882f13f27f078"
+    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
+    "token": "c2473601230d87662118916e9a8882f13f27f078",
     "type": "knot:gateway",
     "metadata": {
       "name": "My gateway"
