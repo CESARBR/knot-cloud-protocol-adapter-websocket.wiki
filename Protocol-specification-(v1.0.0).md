@@ -12,7 +12,7 @@ All messages (requests or responses) are _stringified_ JSON objects in the follo
 {
   "type": "register",
   "data": {
-    "type": "gateway",
+    "type": "knot:gateway",
     "name": "Home gateway",
     "active": false
   }
@@ -49,15 +49,15 @@ Replies with `ready` when successful or `error` otherwise.
 
 ### register
 
-Registers a device on the cloud. This operation can only be performed by users or devices of type `'gateway'`.
+Registers a device on the cloud. This operation can only be performed by users or devices of type `'knot:gateway'`.
 
 #### Data
 
 Object in the following format:
-* `type` **String** Device type. One of: `'thing'`, `'gateway'` or `'app'`.
-* `id` **String** (Optional, mandatory when `type` is `'thing'`) KNoT ID. Will be used as device ID.
+* `type` **String** Device type. One of: `'knot:thing'`, `'knot:gateway'` or `'knot:app'`.
+* `id` **String** (Optional, mandatory when `type` is `'knot:thing'`) KNoT ID. Will be used as device ID.
 * `name` **String** (Optional) Device name.
-* `active` **Boolean** (Optional) Defines whether the `'gateway'` being created is active or not.
+* `active` **Boolean** (Optional) Defines whether the `'knot:gateway'` being created is active or not.
 
 #### Response
 
@@ -73,7 +73,7 @@ Triggers `registered` event.
 {
   "type": "register",
   "data": {
-    "type": "gateway",
+    "type": "knot:gateway",
     "name": "Home gateway",
     "active": false
   }
@@ -82,7 +82,7 @@ Triggers `registered` event.
 
 ### unregister
 
-Unregisters a device from the cloud. This operation can only be performed by users or devices of type `'gateway'`.
+Unregisters a device from the cloud. This operation can only be performed by users or devices of type `'knot:gateway'`.
 
 #### Data
 
@@ -112,9 +112,9 @@ Triggers `unregistered` event.
 
 Search registered devices. Depending on the type of the authenticated device, different devices will be returned:
 - `'knot:user'` can see all registered devices.
-- `'gateway'` can see the `'thing'`s associated to it.
-- `'app'` can see all the `'thing'`s associated to a `'knot:user'`.
-- `'thing'` won't see any device.
+- `'knot:gateway'` can see the `'knot:thing'`s associated to it.
+- `'knot:app'` can see all the `'knot:thing'`s associated to a `'knot:user'`.
+- `'knot:thing'` won't see any device.
 
 #### Data
 
@@ -132,7 +132,7 @@ Replies with `devices` when successful or `error` otherwise.
   "type": "devices",
   "data": {
     "query": {
-      "type": "gateway"
+      "type": "knot:gateway"
     }
   }
 }
@@ -190,7 +190,7 @@ Replies with `revoked` when successful or `error` otherwise.
 
 ### schema
 
-Updates the device schema. This operation can only be performed by devices of type `'thing'`.
+Updates the device schema. This operation can only be performed by devices of type `'knot:thing'`.
 
 #### Data
 
@@ -241,7 +241,7 @@ Replies with `updated` when successful or `error` otherwise.
 
 ### activate
 
-Activates a gateway. This operation can only be performed on devices of type `'gateway'`. The authenticated device must have permission to edit the target device.
+Activates a gateway. This operation can only be performed on devices of type `'knot:gateway'`. The authenticated device must have permission to edit the target device.
 
 #### Data
 
@@ -293,7 +293,7 @@ Replies with `updated` when successful or `error` otherwise.
 
 ### data
 
-Publishes data. This operation can only be performed by device of type `'thing'`.
+Publishes data. This operation can only be performed by device of type `'knot:thing'`.
 
 #### Data
 
@@ -323,7 +323,7 @@ Triggers `data` event.
 
 ### getData
 
-Request the thing to send its current data items values. This operation can only be performed by device of type `'app'`.
+Request the thing to send its current data items values. This operation can only be performed by device of type `'knot:app'`.
 
 #### Data
 
@@ -353,7 +353,7 @@ Triggers `command` event.
 
 ### setData
 
-Request the thing to update its data items with the values that are being sent. This operation can only be performed by device of type `'app'`.
+Request the thing to update its data items with the values that are being sent. This operation can only be performed by device of type `'knot:app'`.
 
 #### Data
 
@@ -438,7 +438,7 @@ An **Object** containing the registered device.
   "data": {
     "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
     "token": "c2473601230d87662118916e9a8882f13f27f078"
-    "type": "gateway",
+    "type": "knot:gateway",
     "metadata": {
       "name": "My gateway"
     },
@@ -477,7 +477,7 @@ An **Array** containing **Objects** representing devices.
   "data": [
     {
       "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
-      "type": "gateway",
+      "type": "knot:gateway",
       "metadata": {
         "name": "My gateway"
       },
@@ -574,7 +574,7 @@ Similar to `register`'s response, triggered when a new device is registered on t
 
 #### Recipients
 
-Device of type `'app'`.
+Device of type `'knot:app'`.
 
 #### Data
 
@@ -588,7 +588,7 @@ An **Object** containing the registered device.
   "data": {
     "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
     "token": "c2473601230d87662118916e9a8882f13f27f078"
-    "type": "gateway",
+    "type": "knot:gateway",
     "metadata": {
       "name": "My gateway"
     },
@@ -605,7 +605,7 @@ Similar to `unregister`'s response, triggered when a device is unregistered from
 
 #### Recipients
 
-Device of type `'app'`.
+Device of type `'knot:app'`.
 
 #### Data
 
@@ -629,7 +629,7 @@ Similar to `data` command, triggered when a device published data to the cloud.
 
 #### Recipients
 
-Device of type `'app'`.
+Device of type `'knot:app'`.
 
 #### Data
 
@@ -653,11 +653,11 @@ An **Object** in the following format:
 
 ### command
 
-Triggered when a device of type `'app'` sends a command. Currently supported commands are `getData` and `setData`.
+Triggered when a device of type `'knot:app'` sends a command. Currently supported commands are `getData` and `setData`.
 
 #### Recipients
 
-Device of type `'thing'`.
+Device of type `'knot:thing'`.
 
 #### Data
 
