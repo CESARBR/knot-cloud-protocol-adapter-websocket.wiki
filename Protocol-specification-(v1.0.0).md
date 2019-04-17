@@ -568,6 +568,12 @@ Response of `getData` or `setData` when it succeeds.
 
 ## Message types (Events, Cloud-Device)
 
+### Data format
+
+Events have a common format for the `data` field, as follows:
+* `from` **String** ID of the device generating the event.
+* `payload` **Any** (Optional) Event-defined payload.
+
 ### registered
 
 Similar to `register`'s response, triggered when a new device is registered on the cloud.
@@ -576,7 +582,11 @@ Similar to `register`'s response, triggered when a new device is registered on t
 
 Device of type `'knot:app'`.
 
-#### Data
+#### Sender
+
+The `from` field contains the ID of the device that is registering the new device.
+
+#### Payload
 
 An **Object** containing the registered device.
 
@@ -586,14 +596,17 @@ An **Object** containing the registered device.
 {
   "type": "registered",
   "data": {
-    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
-    "token": "c2473601230d87662118916e9a8882f13f27f078",
-    "type": "knot:gateway",
-    "metadata": {
-      "name": "My gateway"
-    },
-    "knot": {
-      "active": false
+    "from": "1b235edc-dfbe-46ea-ac01-98ad52b2f0e4",
+    "payload": {
+      "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
+      "token": "c2473601230d87662118916e9a8882f13f27f078",
+      "type": "knot:gateway",
+      "metadata": {
+        "name": "My gateway"
+      },
+      "knot": {
+        "active": false
+      }
     }
   }
 }
@@ -607,10 +620,9 @@ Similar to `unregister`'s response, triggered when a device is unregistered from
 
 Device of type `'knot:app'`.
 
-#### Data
+#### Sender
 
-An **Object** in following format:
-- `id` **String** Device ID.
+The `from` field contains the ID of the device that was unregistered.
 
 #### Example
 
@@ -618,7 +630,7 @@ An **Object** in following format:
 {
   "type": "unregistered",
   "data": {
-    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
+    "from": "35da7919-c9d1-4d39-ab4c-c3f2956771d7"
   }
 }
 ```
@@ -631,10 +643,13 @@ Similar to `data` command, triggered when a device published data to the cloud.
 
 Device of type `'knot:app'`.
 
-#### Data
+#### Sender
+
+The `from` field contains the ID of the device that published data.
+
+#### Payload
 
 An **Object** in the following format:
-* `id` **String** Device ID.
 * `sensorId` **Number** Sensor ID. Value between 0 and the maximum number of sensors defined for that thing.
 * `value` **String|Boolean|Number** Sensor value. Strings must be Base64 encoded.
 
@@ -644,9 +659,11 @@ An **Object** in the following format:
 {
   "type": "data",
   "data": {
-    "id": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
-    "sensorId": 1,
-    "value": 10.57
+    "from": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
+    "payload": {
+      "sensorId": 1,
+      "value": 10.57
+    }
   }
 }
 ```
@@ -659,7 +676,11 @@ Triggered when a device of type `'knot:app'` sends a command. Currently supporte
 
 Device of type `'knot:thing'`.
 
-#### Data
+#### Sender
+
+The `from` field contains the ID of the device that issued the command.
+
+#### Payload
 
 An object in the following format:
 - `name` **String** Command name.
@@ -671,10 +692,15 @@ An object in the following format:
 {
   "type": "command",
   "data": {
-    "name": "getData",
-    "args": {
-      "id": 1,
-      "sensorIds": [2, 3]
+    "from": "35da7919-c9d1-4d39-ab4c-c3f2956771d7",
+    "payload": {
+      "name": "setData",
+      "args": [
+        {
+          "sensorId": 1,
+          "value": 100
+        }
+      ]
     }
   }
 }
