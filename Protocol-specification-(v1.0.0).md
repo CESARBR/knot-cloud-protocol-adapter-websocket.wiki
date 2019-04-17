@@ -256,7 +256,7 @@ Replies with `activated` when successful or `error` otherwise.
 
 ```json
 {
-  "type": "schema",
+  "type": "activate",
   "data": {
     "id": "78159106-41ca-4022-95e8-2511695ce64c"
   }
@@ -345,7 +345,7 @@ Triggers `command` event.
 {
   "type": "getData",
   "data": {
-    "id": 1,
+    "id": "78159106-41ca-4022-95e8-2511695ce64c",
     "sensorIds": [2, 3]
   }
 }
@@ -377,7 +377,7 @@ Triggers `command` event.
 {
   "type": "setData",
   "data": {
-    "id": 1,
+    "id": "78159106-41ca-4022-95e8-2511695ce64c",
     "data": [
       { "sensorId": 2, "value": 7 },
       { "sensorId": 3, "value": true }
